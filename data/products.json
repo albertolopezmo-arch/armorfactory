@@ -1,0 +1,8 @@
+[
+  {"id":"helmet-imperial","name":"Casco Imperial","price":349,"category":"casco","status":"active","stock":2,"leadTime":"4–6 semanas","description":"Casco artesanal con acabado blanco de alto brillo, interior acolchado y visor oscuro.","image":"","featured":true},
+  {"id":"scout-recon","name":"Casco Reconocimiento","price":329,"category":"casco","status":"active","stock":1,"leadTime":"5–7 semanas","description":"Diseño ligero inspirado en unidades de reconocimiento, pintado y envejecido a mano.","image":"","featured":false},
+  {"id":"shadow-ops","name":"Casco Shadow Ops","price":379,"category":"casco","status":"active","stock":0,"leadTime":"6–8 semanas","description":"Acabado negro brillante y visor ahumado para una presencia imponente.","image":"","featured":false},
+  {"id":"armour-sand","name":"Armadura de Patrulla","price":1490,"category":"armadura","status":"active","stock":1,"leadTime":"10–12 semanas","description":"Conjunto completo con acabado envejecido, hombrera y ajustes personalizados.","image":"","featured":true},
+  {"id":"pilot-kit","name":"Equipo Piloto Imperial","price":1190,"category":"armadura","status":"active","stock":1,"leadTime":"8–10 semanas","description":"Traje, casco y equipo de respiración con detalles realizados en el taller.","image":"","featured":false},
+  {"id":"custom-prop","name":"Prop Personalizado","price":0,"category":"prop","status":"active","stock":99,"leadTime":"A consultar","description":"Convertimos tus referencias en una pieza única. Precio según diseño y acabados.","image":"","featured":false}
+]
