@@ -30,3 +30,4 @@ $env:ADMIN_PASSWORD="una-clave-segura"
 Abre `http://localhost:3000`. El panel está en `/admin.html` y solicita usuario `admin` y la contraseña definida en `ADMIN_PASSWORD`.
 
 Desde el panel se pueden crear, editar, publicar, ocultar y eliminar productos, además de subir imágenes. Los datos se guardan en `data/products.json` y las imágenes en `uploads/`.
+

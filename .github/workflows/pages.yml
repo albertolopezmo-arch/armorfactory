@@ -21,10 +21,11 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Validar archivos de Pages
         run: test -f index.html && test -f admin.html && test -f store.js && test -f supabase-config.js
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-artifact@v4
         with:
-          path: .
           name: github-pages
+          path: .
+          include-hidden-files: true
       - name: Publicar
         id: deployment
         uses: actions/deploy-pages@v4
