@@ -6,7 +6,7 @@ Catálogo comercial sin carrito ni pasarela de pago. GitHub Pages sirve la web y
 
 1. En Supabase abre `Authentication > Users` y crea el usuario administrador.
 2. Abre `supabase-setup.sql`, sustituye `ADMIN_EMAIL_AQUI` por ese correo y ejecútalo en `SQL Editor`.
-3. La URL y la clave pública ya están configuradas en `supabase-config.js`.
+3. La URL y la clave pública ya están configuradas en `supabase-config.js`. El SQL crea los seis productos e incluye sus imágenes originales. Si ya ejecutaste una versión anterior del SQL, actualiza `image_url` en los productos desde el panel admin o vuelve a ejecutar solo el bloque de inserción ajustándolo para no duplicar productos.
 
 No pongas nunca una clave `service_role` o secreta en este repositorio.
 
@@ -30,4 +30,5 @@ $env:ADMIN_PASSWORD="una-clave-segura"
 Abre `http://localhost:3000`. El panel está en `/admin.html` y solicita usuario `admin` y la contraseña definida en `ADMIN_PASSWORD`.
 
 Desde el panel se pueden crear, editar, publicar, ocultar y eliminar productos, además de subir imágenes. Los datos se guardan en `data/products.json` y las imágenes en `uploads/`.
+
 

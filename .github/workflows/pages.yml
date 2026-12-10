@@ -24,7 +24,7 @@ jobs:
           mkdir -p _site/data _site/uploads
           cp index.html armaduras.html cascos.html admin.html styles.css store.js admin.js supabase-config.js shop-overrides.css model-helmet.js model-armour.js background.mp3 _site/
           cp data/products.json _site/data/
-          touch _site/uploads/.gitkeep
+          cp -R uploads/. _site/uploads/
           test -f _site/index.html && test -f _site/admin.html && test -f _site/store.js && test -f _site/supabase-config.js && test -f _site/model-helmet.js && test -f _site/model-armour.js
           du -sh _site
       - uses: actions/upload-pages-artifact@v3

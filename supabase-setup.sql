@@ -89,11 +89,11 @@ insert into private.admin_users (user_id)
 select id from auth.users where email = 'ADMIN_EMAIL_AQUI'
 on conflict (user_id) do nothing;
 
-insert into public.products (name,price,category,status,stock,lead_time,description,featured) values
-('Casco Imperial',349,'casco','active',2,'4–6 semanas','Casco artesanal con acabado blanco de alto brillo, interior acolchado y visor oscuro.',true),
-('Casco Reconocimiento',329,'casco','active',1,'5–7 semanas','Diseño ligero inspirado en unidades de reconocimiento, pintado y envejecido a mano.',false),
-('Casco Shadow Ops',379,'casco','active',0,'6–8 semanas','Acabado negro brillante y visor ahumado para una presencia imponente.',false),
-('Armadura de Patrulla',1490,'armadura','active',1,'10–12 semanas','Conjunto completo con acabado envejecido, hombrera y ajustes personalizados.',true),
-('Equipo Piloto Imperial',1190,'armadura','active',1,'8–10 semanas','Traje, casco y equipo de respiración con detalles realizados en el taller.',false),
-('Prop Personalizado',0,'prop','active',99,'A consultar','Convertimos tus referencias en una pieza única. Precio según diseño y acabados.',false);
+insert into public.products (name,price,category,status,stock,lead_time,description,image_url,featured) values
+('Casco Imperial',349,'casco','active',2,'4–6 semanas','Casco artesanal con acabado blanco de alto brillo, interior acolchado y visor oscuro.','/uploads/stormtrooper.webp',true),
+('Casco Reconocimiento',329,'casco','active',1,'5–7 semanas','Diseño ligero inspirado en unidades de reconocimiento, pintado y envejecido a mano.','/uploads/scout-trooper.webp',false),
+('Casco Shadow Ops',379,'casco','active',0,'6–8 semanas','Acabado negro brillante y visor ahumado para una presencia imponente.','/uploads/shadow-stormtrooper.webp',false),
+('Armadura de Patrulla',1490,'armadura','active',1,'10–12 semanas','Conjunto completo con acabado envejecido, hombrera y ajustes personalizados.','/uploads/sandtrooper.webp',true),
+('Equipo Piloto Imperial',1190,'armadura','active',1,'8–10 semanas','Traje, casco y equipo de respiración con detalles realizados en el taller.','/uploads/piloto-tie.webp',false),
+('Prop Personalizado',0,'prop','active',99,'A consultar','Convertimos tus referencias en una pieza única. Precio según diseño y acabados.','',false);
 
