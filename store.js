@@ -1,5 +1,32 @@
-const cfg=window.AF_SUPABASE,grid=document.querySelector('#productGrid'),headers={apikey:cfg.key},money=n=>Number(n)>0?new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(n):'A consultar';let products=[];
-function esc(v=''){return String(v).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
-function render(filter='all'){const list=products.filter(p=>filter==='all'||p.category===filter);grid.innerHTML=list.length?list.map(p=>`<article class="product-card"><div class="product-image">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}">`:`<span class="product-placeholder">AF</span>`}${p.featured?'<span class="badge">DESTACADO</span>':''}</div><div class="product-body"><div class="product-meta"><span>${esc(p.category)}</span><span>${p.stock>0?'Disponible':'Por encargo'}</span></div><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><div class="product-buy"><strong>${money(p.price)}</strong><a class="product-contact" target="_blank" rel="noopener" href="https://wa.me/34692874111?text=${encodeURIComponent(`Hola, me interesa ${p.name}`)}">CONSULTAR ↗</a></div><small>Plazo: ${esc(p.lead_time||'A consultar')}</small></div></article>`).join(''):'<p class="empty">No hay productos en esta categoría.</p>'}
-async function load(){const r=await fetch(`${cfg.url}/rest/v1/products?status=eq.active&select=*&order=featured.desc,created_at.desc`,{headers});if(!r.ok)throw Error('No se pudo cargar el catálogo');products=await r.json();render()}
-load().catch(()=>grid.innerHTML='<p class="empty">El catálogo aún no está configurado.</p>');document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelector('.filters .active').classList.remove('active');b.classList.add('active');render(b.dataset.filter)});document.querySelector('.menu').onclick=()=>document.querySelector('.top nav').classList.toggle('open');
+# Armour Factory — GitHub Pages + Supabase
+
+Catálogo comercial sin carrito ni pasarela de pago. GitHub Pages sirve la web y Supabase guarda los productos, las imágenes y el acceso del administrador. Cada producto dirige la consulta a WhatsApp.
+
+## Configuración de Supabase
+
+1. En Supabase abre `Authentication > Users` y crea el usuario administrador.
+2. Abre `supabase-setup.sql`, sustituye `ADMIN_EMAIL_AQUI` por ese correo y ejecútalo en `SQL Editor`.
+3. La URL y la clave pública ya están configuradas en `supabase-config.js`.
+
+No pongas nunca una clave `service_role` o secreta en este repositorio.
+
+## Publicación en GitHub Pages
+
+Sube el contenido de esta carpeta a la rama `main`. Después abre `Settings > Pages` en GitHub y selecciona `GitHub Actions` como fuente. El workflow incluido publicará la web automáticamente.
+
+## Arranque en Windows
+
+Haz doble clic en `INICIAR_TIENDA.bat`, escribe la contraseña que quieras utilizar para el panel y mantén abierta la ventana negra.
+
+No hace falta instalar paquetes ni ejecutar `npm`: el lanzador utiliza el Node incluido en `../tools-node`.
+
+También puede iniciarse manualmente con:
+
+```powershell
+$env:ADMIN_PASSWORD="una-clave-segura"
+& "..\tools-node\node-v22.14.0-win-x64\node.exe" server.js
+```
+
+Abre `http://localhost:3000`. El panel está en `/admin.html` y solicita usuario `admin` y la contraseña definida en `ADMIN_PASSWORD`.
+
+Desde el panel se pueden crear, editar, publicar, ocultar y eliminar productos, además de subir imágenes. Los datos se guardan en `data/products.json` y las imágenes en `uploads/`.
