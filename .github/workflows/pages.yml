@@ -19,12 +19,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Validar archivos de Pages
-        run: test -f index.html && test -f admin.html && test -f store.js && test -f supabase-config.js
+      - name: Preparar archivos de Pages
+        run: |
+          mkdir -p _site/.github/workflows _site/data _site/uploads
+          cp index.html armaduras.html cascos.html admin.html styles.css store.js admin.js supabase-config.js shop-overrides.css model-helmet.js model-armour.js background.mp3 _site/
+          cp data/products.json _site/data/
+          touch _site/uploads/.gitkeep
+          test -f _site/index.html && test -f _site/admin.html && test -f _site/store.js && test -f _site/supabase-config.js
+          du -sh _site
       - uses: actions/upload-artifact@v4
         with:
           name: github-pages
-          path: .
+          path: _site
           include-hidden-files: true
       - name: Publicar
         id: deployment
