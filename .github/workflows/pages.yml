@@ -19,6 +19,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Validar archivos de Pages
+        run: test -f index.html && test -f admin.html && test -f store.js && test -f supabase-config.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
