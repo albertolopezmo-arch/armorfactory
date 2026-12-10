@@ -21,17 +21,15 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Preparar archivos de Pages
         run: |
-          mkdir -p _site/.github/workflows _site/data _site/uploads
+          mkdir -p _site/data _site/uploads
           cp index.html armaduras.html cascos.html admin.html styles.css store.js admin.js supabase-config.js shop-overrides.css model-helmet.js model-armour.js background.mp3 _site/
           cp data/products.json _site/data/
           touch _site/uploads/.gitkeep
-          test -f _site/index.html && test -f _site/admin.html && test -f _site/store.js && test -f _site/supabase-config.js
+          test -f _site/index.html && test -f _site/admin.html && test -f _site/store.js && test -f _site/supabase-config.js && test -f _site/model-helmet.js && test -f _site/model-armour.js
           du -sh _site
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-pages-artifact@v3
         with:
-          name: github-pages
           path: _site
-          include-hidden-files: true
       - name: Publicar
         id: deployment
         uses: actions/deploy-pages@v4
