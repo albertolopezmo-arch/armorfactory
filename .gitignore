@@ -1,3 +1,11 @@
 node_modules/
 uploads/*
 !uploads/.gitkeep
+!uploads/commander.webp
+!uploads/dark-soldier.png
+!uploads/piloto-tie.webp
+!uploads/sandtrooper.webp
+!uploads/scout-soldier.webp
+!uploads/scout-trooper.webp
+!uploads/shadow-stormtrooper.webp
+!uploads/stormtrooper.webp
